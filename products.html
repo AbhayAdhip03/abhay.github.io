@@ -77,13 +77,20 @@
 
         <!-- Sticky Category Filter Bar -->
         <div class="filter-bar">
-            <div class="container filter-pills" role="tablist" aria-label="Filter product categories">
-                <button class="filter-pill active" data-filter="all" type="button">All Categories</button>
-                <button class="filter-pill" data-filter="mechanical" type="button">Mechanical (6)</button>
-                <button class="filter-pill" data-filter="electrical" type="button">Electrical (8)</button>
-                <button class="filter-pill" data-filter="instrumentation" type="button">Instrumentation (12)</button>
-                <button class="filter-pill" data-filter="safety" type="button">Fire &amp; Gas (3)</button>
-                <button class="filter-pill" data-filter="specialised" type="button">Specialised (2)</button>
+            <div class="container filter-bar-inner">
+                <div class="filter-pills" role="tablist" aria-label="Filter product categories">
+                    <button class="filter-pill active" data-filter="all" type="button">All Categories</button>
+                    <button class="filter-pill" data-filter="mechanical" type="button">Mechanical (6)</button>
+                    <button class="filter-pill" data-filter="electrical" type="button">Electrical (8)</button>
+                    <button class="filter-pill" data-filter="instrumentation" type="button">Instrumentation (12)</button>
+                    <button class="filter-pill" data-filter="safety" type="button">Fire &amp; Gas (3)</button>
+                    <button class="filter-pill" data-filter="specialised" type="button">Specialised (2)</button>
+                </div>
+                <div class="product-search-wrap">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="product-search" class="product-search-input" placeholder="Search 31 products..." aria-label="Search products">
+                    <span class="product-search-count" id="product-search-count">31 shown</span>
+                </div>
             </div>
         </div>
 

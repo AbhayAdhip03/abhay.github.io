@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Effitech Equipments Trading L.L.C | Efficient Technology, Sustainable Solutions</title>
-    <meta name="description" content="UAE-based technical solution partner delivering electrical, mechanical, and instrumentation engineering across Oil & Gas, Petrochemical, Power, and Water sectors.">
+    <meta name="description"
+        content="UAE-based technical solution partner delivering electrical, mechanical, and instrumentation engineering across Oil & Gas, Petrochemical, Power, and Water sectors.">
     <link rel="icon" type="image/png" href="images/Logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="site-header">
@@ -62,10 +69,192 @@
         <!-- Cinematic Hero -->
         <section class="hero">
             <div class="hero-media">
-                <img src="images/hero-bg.jpg" alt="Modern sustainable industrial energy facility illuminated at twilight">
+                <img src="images/hero-bg.jpg"
+                    alt="Modern sustainable industrial energy facility illuminated at twilight">
             </div>
             <div class="hero-scrim"></div>
             <div class="hero-glow"></div>
+            <canvas class="hero-particles" aria-hidden="true"></canvas>
+
+            <!-- Animated Petroleum Refinery Backdrop -->
+            <div class="hero-refinery" aria-hidden="true">
+                <svg viewBox="0 0 760 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="refStackGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2c3a32" stop-opacity="0.32" />
+                            <stop offset="100%" stop-color="#156926" stop-opacity="0.16" />
+                        </linearGradient>
+                        <linearGradient id="refTankGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                            <stop offset="100%" stop-color="#dce6dc" stop-opacity="0.45" />
+                        </linearGradient>
+                        <radialGradient id="smokeGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#7c8e82" stop-opacity="0.42" />
+                            <stop offset="60%" stop-color="#9cb0a2" stop-opacity="0.22" />
+                            <stop offset="100%" stop-color="#cbd6ce" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="flareGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.55" />
+                            <stop offset="55%" stop-color="#c6a552" stop-opacity="0.18" />
+                            <stop offset="100%" stop-color="#c6a552" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Smoke Plumes from Main Smokestack (x=252, y=132) -->
+                    <g class="smoke-group smoke-group-1">
+                        <circle class="smoke-puff p1" cx="252" cy="126" r="14" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p2" cx="252" cy="126" r="18" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p3" cx="252" cy="126" r="16" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p4" cx="252" cy="126" r="20" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p5" cx="252" cy="126" r="15" fill="url(#smokeGrad)" />
+                    </g>
+
+                    <!-- Steam Plumes from Secondary Stack (x=312, y=166) -->
+                    <g class="smoke-group smoke-group-2">
+                        <circle class="smoke-puff p1" cx="312" cy="160" r="11" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p2" cx="312" cy="160" r="14" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p3" cx="312" cy="160" r="13" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p4" cx="312" cy="160" r="16" fill="url(#smokeGrad)" />
+                    </g>
+
+                    <!-- Steam Plume from Cooling Tower (x=548, y=248) -->
+                    <g class="smoke-group smoke-group-3">
+                        <circle class="smoke-puff p1" cx="548" cy="242" r="13" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p2" cx="548" cy="242" r="16" fill="url(#smokeGrad)" />
+                        <circle class="smoke-puff p3" cx="548" cy="242" r="14" fill="url(#smokeGrad)" />
+                    </g>
+
+                    <!-- Flare Stack & Flickering Flame (x=148, y=120) -->
+                    <g class="refinery-flare">
+                        <line x1="148" y1="396" x2="148" y2="128" stroke="#46534b" stroke-opacity="0.35"
+                            stroke-width="3" />
+                        <line x1="142" y1="396" x2="148" y2="160" stroke="#46534b" stroke-opacity="0.22"
+                            stroke-width="1.5" />
+                        <line x1="154" y1="396" x2="148" y2="160" stroke="#46534b" stroke-opacity="0.22"
+                            stroke-width="1.5" />
+                        <circle class="flare-halo" cx="148" cy="118" r="28" fill="url(#flareGlow)" />
+                        <path class="flare-flame" d="M148 128 C142 122, 141 112, 148 102 C155 112, 154 122, 148 128 Z"
+                            fill="#d97706" fill-opacity="0.82" />
+                        <path class="flare-flame-inner"
+                            d="M148 127 C145 123, 145 117, 148 111 C151 117, 151 123, 148 127 Z" fill="#fbbf24"
+                            fill-opacity="0.95" />
+                    </g>
+
+                    <!-- Distillation Columns & Smokestacks -->
+                    <g class="refinery-towers">
+                        <!-- Tall Smokestack -->
+                        <path d="M242 396 L246 132 L258 132 L262 396 Z" fill="url(#refStackGrad)" stroke="#156926"
+                            stroke-opacity="0.28" stroke-width="1.5" />
+                        <rect x="244" y="132" width="16" height="6" rx="1" fill="#9e7b24" fill-opacity="0.5" />
+                        <line x1="244" y1="185" x2="260" y2="185" stroke="#156926" stroke-opacity="0.25"
+                            stroke-width="1.5" />
+                        <line x1="243" y1="240" x2="261" y2="240" stroke="#156926" stroke-opacity="0.25"
+                            stroke-width="1.5" />
+
+                        <!-- Secondary Stack -->
+                        <path d="M304 396 L307 166 L317 166 L320 396 Z" fill="url(#refStackGrad)" stroke="#156926"
+                            stroke-opacity="0.26" stroke-width="1.5" />
+                        <rect x="305" y="166" width="14" height="5" rx="1" fill="#9e7b24" fill-opacity="0.45" />
+
+                        <!-- Main Fractionating Column -->
+                        <rect x="356" y="176" width="44" height="220" rx="10" fill="url(#refTankGrad)" stroke="#156926"
+                            stroke-opacity="0.34" stroke-width="1.75" />
+                        <line x1="356" y1="214" x2="400" y2="214" stroke="#156926" stroke-opacity="0.22"
+                            stroke-width="1.2" />
+                        <line x1="356" y1="248" x2="400" y2="248" stroke="#156926" stroke-opacity="0.22"
+                            stroke-width="1.2" />
+                        <line x1="356" y1="282" x2="400" y2="282" stroke="#156926" stroke-opacity="0.22"
+                            stroke-width="1.2" />
+                        <line x1="356" y1="316" x2="400" y2="316" stroke="#156926" stroke-opacity="0.22"
+                            stroke-width="1.2" />
+                        <!-- Catwalk platforms -->
+                        <line x1="348" y1="214" x2="408" y2="214" stroke="#9e7b24" stroke-opacity="0.5"
+                            stroke-width="2" />
+                        <line x1="348" y1="282" x2="408" y2="282" stroke="#9e7b24" stroke-opacity="0.5"
+                            stroke-width="2" />
+                        <!-- Beacon -->
+                        <circle class="tower-beacon" cx="378" cy="170" r="3.5" fill="#2ea043" />
+
+                        <!-- Secondary Cracking Column -->
+                        <rect x="424" y="216" width="34" height="180" rx="8" fill="url(#refTankGrad)" stroke="#156926"
+                            stroke-opacity="0.3" stroke-width="1.5" />
+                        <line x1="424" y1="252" x2="458" y2="252" stroke="#156926" stroke-opacity="0.2"
+                            stroke-width="1.2" />
+                        <line x1="424" y1="292" x2="458" y2="292" stroke="#156926" stroke-opacity="0.2"
+                            stroke-width="1.2" />
+                        <circle class="tower-beacon tower-beacon-delay" cx="441" cy="210" r="3" fill="#c6a552" />
+                    </g>
+
+                    <!-- Cooling Unit with Rotating Turbine -->
+                    <g class="refinery-cooling">
+                        <path d="M518 396 L528 248 L568 248 L578 396 Z" fill="url(#refTankGrad)" stroke="#156926"
+                            stroke-opacity="0.3" stroke-width="1.5" />
+                        <circle cx="548" cy="322" r="18" fill="#ffffff" fill-opacity="0.65" stroke="#156926"
+                            stroke-opacity="0.35" stroke-width="1.5" />
+                        <g class="refinery-turbine" style="transform-origin: 548px 322px;">
+                            <line x1="548" y1="308" x2="548" y2="336" stroke="#156926" stroke-opacity="0.6"
+                                stroke-width="2.2" stroke-linecap="round" />
+                            <line x1="534" y1="322" x2="562" y2="322" stroke="#156926" stroke-opacity="0.6"
+                                stroke-width="2.2" stroke-linecap="round" />
+                            <line x1="538" y1="312" x2="558" y2="332" stroke="#9e7b24" stroke-opacity="0.55"
+                                stroke-width="1.6" stroke-linecap="round" />
+                            <line x1="558" y1="312" x2="538" y2="332" stroke="#9e7b24" stroke-opacity="0.55"
+                                stroke-width="1.6" stroke-linecap="round" />
+                        </g>
+                        <circle cx="548" cy="322" r="3.5" fill="#9e7b24" />
+                    </g>
+
+                    <!-- Spherical LPG Storage Tank & Cylindrical Tank -->
+                    <g class="refinery-tanks">
+                        <!-- Sphere Tank -->
+                        <line x1="612" y1="364" x2="606" y2="396" stroke="#46534b" stroke-opacity="0.35"
+                            stroke-width="2.5" />
+                        <line x1="654" y1="364" x2="660" y2="396" stroke="#46534b" stroke-opacity="0.35"
+                            stroke-width="2.5" />
+                        <line x1="633" y1="370" x2="633" y2="396" stroke="#46534b" stroke-opacity="0.35"
+                            stroke-width="2.5" />
+                        <circle cx="633" cy="342" r="30" fill="url(#refTankGrad)" stroke="#156926" stroke-opacity="0.34"
+                            stroke-width="1.75" />
+                        <ellipse cx="633" cy="342" rx="30" ry="9" stroke="#156926" stroke-opacity="0.18"
+                            stroke-width="1.2" />
+
+                        <!-- Horizontal/Vertical Storage Tank -->
+                        <rect x="684" y="324" width="52" height="72" rx="6" fill="url(#refTankGrad)" stroke="#156926"
+                            stroke-opacity="0.3" stroke-width="1.5" />
+                        <rect x="694" y="344" width="8" height="36" rx="2" fill="#156926" fill-opacity="0.14" />
+                        <rect class="tank-level" x="694" y="356" width="8" height="24" rx="2" fill="#2ea043"
+                            fill-opacity="0.55" />
+                    </g>
+
+                    <!-- Interconnecting Animated Pipelines -->
+                    <g class="refinery-pipes">
+                        <!-- Base Pipe -->
+                        <path d="M88 378 L244 378 L244 348 L356 348" stroke="#156926" stroke-opacity="0.22"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path class="pipe-flow" d="M88 378 L244 378 L244 348 L356 348" stroke="#2ea043"
+                            stroke-opacity="0.7" stroke-width="2.2" stroke-dasharray="10 14" stroke-linecap="round"
+                            stroke-linejoin="round" />
+
+                        <!-- Overhead Vapor Line -->
+                        <path d="M378 176 L378 152 L441 152 L441 216" stroke="#9e7b24" stroke-opacity="0.24"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path class="pipe-flow-brass" d="M378 176 L378 152 L441 152 L441 216" stroke="#c6a552"
+                            stroke-opacity="0.75" stroke-width="2" stroke-dasharray="8 12" stroke-linecap="round"
+                            stroke-linejoin="round" />
+
+                        <!-- Column to Cooling & Storage Line -->
+                        <path d="M458 356 L518 356 M578 366 L603 366 M663 366 L684 366" stroke="#156926"
+                            stroke-opacity="0.24" stroke-width="2.5" stroke-linecap="round" />
+                        <path class="pipe-flow" d="M458 356 L518 356 M578 366 L603 366 M663 366 L684 366"
+                            stroke="#2ea043" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="8 12"
+                            stroke-linecap="round" />
+                    </g>
+
+                    <!-- Baseline Ground -->
+                    <line x1="60" y1="396" x2="750" y2="396" stroke="#156926" stroke-opacity="0.28" stroke-width="2"
+                        stroke-linecap="round" />
+                </svg>
+            </div>
 
             <div class="hero-content">
                 <div class="container hero-layout">
@@ -80,11 +269,14 @@
                         </h1>
                         <p class="hero-subtitle">
                             We are not just traders — we are technical solution partners. From concept to commissioning,
-                            we engineer compliant electrical, mechanical, and instrumentation systems tailored to every site.
+                            we engineer compliant electrical, mechanical, and instrumentation systems tailored to every
+                            site.
                         </p>
                         <div class="hero-actions">
-                            <a href="products.html" class="btn btn-primary">Explore Catalogue <i class="fas fa-arrow-right"></i></a>
-                            <a href="contact.html" class="btn btn-ghost">Request a Quote <i class="fas fa-paper-plane"></i></a>
+                            <a href="products.html" class="btn btn-primary">Explore Catalogue <i
+                                    class="fas fa-arrow-right"></i></a>
+                            <a href="contact.html" class="btn btn-ghost">Request a Quote <i
+                                    class="fas fa-paper-plane"></i></a>
                         </div>
                     </div>
 
@@ -94,20 +286,22 @@
                             <span class="status-dot" aria-hidden="true"></span>
                         </div>
                         <div class="hero-card-list">
-                            <a href="products.html" class="hero-card-link">
+                            <a href="products.html" class="hero-card-link" data-refinery-target="tanks">
                                 <span class="hero-card-link-left"><i class="fas fa-cog"></i>Mechanical</span>
                                 <span class="hero-card-count">06</span>
                             </a>
-                            <a href="products.html" class="hero-card-link">
+                            <a href="products.html" class="hero-card-link" data-refinery-target="cooling">
                                 <span class="hero-card-link-left"><i class="fas fa-bolt"></i>Electrical</span>
                                 <span class="hero-card-count">08</span>
                             </a>
-                            <a href="products.html" class="hero-card-link">
-                                <span class="hero-card-link-left"><i class="fas fa-tachometer-alt"></i>Instrumentation</span>
+                            <a href="products.html" class="hero-card-link" data-refinery-target="towers">
+                                <span class="hero-card-link-left"><i
+                                        class="fas fa-tachometer-alt"></i>Instrumentation</span>
                                 <span class="hero-card-count">12</span>
                             </a>
-                            <a href="products.html" class="hero-card-link">
-                                <span class="hero-card-link-left"><i class="fas fa-fire-extinguisher"></i>Fire &amp; Gas Safety</span>
+                            <a href="products.html" class="hero-card-link" data-refinery-target="flare">
+                                <span class="hero-card-link-left"><i class="fas fa-fire-extinguisher"></i>Fire &amp; Gas
+                                    Safety</span>
                                 <span class="hero-card-count">03</span>
                             </a>
                         </div>
@@ -220,79 +414,170 @@
                         </div>
                         <div>
                             <h3>Total Technical Accountability</h3>
-                            <p>Responsive service with clear timelines, thorough documentation, and technical accountability.</p>
+                            <p>Responsive service with clear timelines, thorough documentation, and technical
+                                accountability.</p>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Core Sectors Preview (Dark Blueprint Section) -->
-        <section class="section section-dark blueprint-grid">
+        <!-- What We Serve: Sticky Scrollytelling Showcase -->
+        <section id="what-we-serve" class="section section-dark blueprint-grid serve-section">
             <div class="container">
                 <div class="showcase-head reveal">
                     <div class="section-header">
-                        <span class="eyebrow eyebrow-dark">Core Sectors</span>
-                        <h2 class="section-title">Powering Critical <span class="text-gradient">Infrastructure</span></h2>
+                        <span class="eyebrow eyebrow-dark">What We Serve</span>
+                        <h2 class="section-title">Powering Critical <span class="text-gradient">Infrastructure</span>
+                        </h2>
                         <p class="section-lead">
-                            Serving leading operators across the Middle East with robust, certified equipment built for the world's most demanding environments.
+                            Scroll through the core industrial sectors we serve across the Middle East — delivering
+                            certified electrical, mechanical, and instrumentation systems built for extreme
+                            environments.
                         </p>
                     </div>
                     <a href="industry.html" class="btn btn-ghost">All Sectors <i class="fas fa-arrow-right"></i></a>
                 </div>
 
-                <div class="sectors-preview-grid">
-                    <a href="industry.html" class="sector-tile reveal">
-                        <img src="images/sector-oil-gas.jpg" alt="" class="sector-tile-bg" aria-hidden="true">
-                        <div>
-                            <div class="sector-tile-head">
+                <div class="serve-scrolly">
+                    <!-- Sticky Visual Stage (Left) -->
+                    <div class="serve-sticky">
+                        <div class="serve-stage" aria-live="polite">
+                            <div class="serve-stage-media">
+                                <div class="serve-slide is-active" data-serve-slide="0">
+                                    <img src="images/sector-oil-gas.jpg"
+                                        alt="Oil and Gas upstream and downstream facility">
+                                    <div class="serve-slide-hud">
+                                        <span class="serve-hud-pill"><i class="fa-solid fa-gas-pump"></i> 01 // Oil
+                                            &amp; Gas</span>
+                                        <span class="serve-hud-spec">API 6D · ATEX Zone 1 · Wellhead to Refinery</span>
+                                    </div>
+                                </div>
+                                <div class="serve-slide" data-serve-slide="1">
+                                    <img src="images/sector-petrochemical.jpg" alt="Petrochemical processing plant">
+                                    <div class="serve-slide-hud">
+                                        <span class="serve-hud-pill"><i class="fa-solid fa-flask-vial"></i> 02 //
+                                            Petrochemical</span>
+                                        <span class="serve-hud-spec">IECEx · Hastelloy / SS316 · Process Control</span>
+                                    </div>
+                                </div>
+                                <div class="serve-slide" data-serve-slide="2">
+                                    <img src="images/sector-power.jpg"
+                                        alt="Power generation and substation infrastructure">
+                                    <div class="serve-slide-hud">
+                                        <span class="serve-hud-pill"><i class="fa-solid fa-bolt"></i> 03 // Power
+                                            Sector</span>
+                                        <span class="serve-hud-spec">HV/LV Switchgear · Transformers · Grid
+                                            Protection</span>
+                                    </div>
+                                </div>
+                                <div class="serve-slide" data-serve-slide="3">
+                                    <img src="images/sector-water.jpg" alt="Water and wastewater treatment plant">
+                                    <div class="serve-slide-hud">
+                                        <span class="serve-hud-pill"><i class="fa-solid fa-droplet"></i> 04 // Water
+                                            &amp; Wastewater</span>
+                                        <span class="serve-hud-spec">Desalination · Mag-Flow · SCADA Telemetry</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Progress Rail -->
+                            <div class="serve-rail" aria-label="Sector navigation">
+                                <div class="serve-rail-track">
+                                    <div class="serve-rail-fill"></div>
+                                </div>
+                                <button type="button" class="serve-rail-dot is-active" data-serve-target="0"
+                                    aria-label="Jump to Oil &amp; Gas">01</button>
+                                <button type="button" class="serve-rail-dot" data-serve-target="1"
+                                    aria-label="Jump to Petrochemical">02</button>
+                                <button type="button" class="serve-rail-dot" data-serve-target="2"
+                                    aria-label="Jump to Power Sector">03</button>
+                                <button type="button" class="serve-rail-dot" data-serve-target="3"
+                                    aria-label="Jump to Water &amp; Wastewater">04</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Sector Story Steps (Right) -->
+                    <div class="serve-steps">
+                        <article class="serve-step is-active" data-serve-step="0">
+                            <div class="serve-step-head">
                                 <span class="sector-tile-icon"><i class="fa-solid fa-gas-pump"></i></span>
-                                <span class="sector-tile-index">01</span>
+                                <span class="sector-tile-index">01 / 04 · UPSTREAM TO DOWNSTREAM</span>
                             </div>
                             <h3>Oil &amp; Gas</h3>
-                            <p>Upstream, midstream, and downstream equipment engineered for performance and safety compliance.</p>
-                        </div>
-                        <span class="sector-tile-link">Explore Sector <i class="fas fa-arrow-right"></i></span>
-                    </a>
+                            <p>
+                                Engineered flow control, hazardous-area instrumentation, and fire &amp; gas detection
+                                systems built to perform reliably across offshore platforms, pipeline networks, and
+                                refineries.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">Control &amp; Ball Valves</span>
+                                <span class="tag">Flame &amp; Gas Detectors</span>
+                                <span class="tag">ATEX Enclosures</span>
+                            </div>
+                            <a href="industry.html" class="sector-tile-link">Explore Oil &amp; Gas <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </article>
 
-                    <a href="industry.html" class="sector-tile reveal reveal-delay-1">
-                        <img src="images/sector-petrochemical.jpg" alt="" class="sector-tile-bg" aria-hidden="true">
-                        <div>
-                            <div class="sector-tile-head">
+                        <article class="serve-step" data-serve-step="1">
+                            <div class="serve-step-head">
                                 <span class="sector-tile-icon"><i class="fa-solid fa-flask-vial"></i></span>
-                                <span class="sector-tile-index">02</span>
+                                <span class="sector-tile-index">02 / 04 · PROCESS &amp; REFINING</span>
                             </div>
                             <h3>Petrochemical</h3>
-                            <p>High-performance systems for complex chemical processing and refinery reliability.</p>
-                        </div>
-                        <span class="sector-tile-link">Explore Sector <i class="fas fa-arrow-right"></i></span>
-                    </a>
+                            <p>
+                                High-integrity process transmitters, pressure safety valves, and analytical sampling
+                                packages designed for corrosive media, high-pressure cracking, and continuous plant
+                                uptime.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">Process Transmitters</span>
+                                <span class="tag">Pressure Safety Valves</span>
+                                <span class="tag">Gas &amp; Liquid Analyzers</span>
+                            </div>
+                            <a href="industry.html" class="sector-tile-link">Explore Petrochemical <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </article>
 
-                    <a href="industry.html" class="sector-tile reveal reveal-delay-2">
-                        <img src="images/sector-power.jpg" alt="" class="sector-tile-bg" aria-hidden="true">
-                        <div>
-                            <div class="sector-tile-head">
+                        <article class="serve-step" data-serve-step="2">
+                            <div class="serve-step-head">
                                 <span class="sector-tile-icon"><i class="fa-solid fa-bolt"></i></span>
-                                <span class="sector-tile-index">03</span>
+                                <span class="sector-tile-index">03 / 04 · GENERATION &amp; GRID</span>
                             </div>
                             <h3>Power Sector</h3>
-                            <p>Critical components supporting conventional generation and renewable energy distribution.</p>
-                        </div>
-                        <span class="sector-tile-link">Explore Sector <i class="fas fa-arrow-right"></i></span>
-                    </a>
+                            <p>
+                                Complete electrical distribution hardware — from power transformers and medium-voltage
+                                switchgear to armored cable trays, glands, and battery management intelligence.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">Switchgear &amp; Transformers</span>
+                                <span class="tag">Cable Trays &amp; Glands</span>
+                                <span class="tag">NiCore BMS</span>
+                            </div>
+                            <a href="industry.html" class="sector-tile-link">Explore Power Sector <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </article>
 
-                    <a href="industry.html" class="sector-tile reveal reveal-delay-3">
-                        <img src="images/sector-water.jpg" alt="" class="sector-tile-bg" aria-hidden="true">
-                        <div>
-                            <div class="sector-tile-head">
+                        <article class="serve-step" data-serve-step="3">
+                            <div class="serve-step-head">
                                 <span class="sector-tile-icon"><i class="fa-solid fa-droplet"></i></span>
-                                <span class="sector-tile-index">04</span>
+                                <span class="sector-tile-index">04 / 04 · TREATMENT &amp; NETWORKS</span>
                             </div>
                             <h3>Water &amp; Wastewater</h3>
-                            <p>Specialized instrumentation and mechanical systems for treatment and distribution networks.</p>
-                        </div>
-                        <span class="sector-tile-link">Explore Sector <i class="fas fa-arrow-right"></i></span>
-                    </a>
+                            <p>
+                                Precision electromagnetic flow meters, oil-in-water analyzers, magnetic level gauges,
+                                and automated valve actuators supporting desalination and municipal treatment networks.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">Electromagnetic Flow</span>
+                                <span class="tag">Oil-in-Water Analyzers</span>
+                                <span class="tag">Magnetic Level Gauges</span>
+                            </div>
+                            <a href="industry.html" class="sector-tile-link">Explore Water &amp; Wastewater <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -304,9 +589,11 @@
                     <div class="section-header">
                         <span class="eyebrow">OEM Equipment</span>
                         <h2 class="section-title">Featured Products</h2>
-                        <p class="section-lead">Certified hardware sourced from globally recognized manufacturers — ready to integrate into your facility.</p>
+                        <p class="section-lead">Certified hardware sourced from globally recognized manufacturers —
+                            ready to integrate into your facility.</p>
                     </div>
-                    <a href="products.html" class="btn btn-outline-dark">View All 31 Products <i class="fas fa-arrow-right"></i></a>
+                    <a href="products.html" class="btn btn-outline-dark">View All 31 Products <i
+                            class="fas fa-arrow-right"></i></a>
                 </div>
 
                 <div class="product-gallery-grid grid-3">
@@ -380,7 +667,8 @@
                     <span class="eyebrow">Integrated Disciplines</span>
                     <h2 class="section-title">Precision Across Every System</h2>
                     <p class="section-lead">
-                        We bridge procurement and engineering execution, sourcing certified OEM hardware and integrating it cleanly into your operations.
+                        We bridge procurement and engineering execution, sourcing certified OEM hardware and integrating
+                        it cleanly into your operations.
                     </p>
 
                     <div class="discipline-list">
@@ -388,34 +676,39 @@
                             <span class="discipline-num">01</span>
                             <div>
                                 <h4>Mechanical Systems</h4>
-                                <p>Industrial valves, ball &amp; control valves, PSVs, pressure regulators, and heavy-duty fittings.</p>
+                                <p>Industrial valves, ball &amp; control valves, PSVs, pressure regulators, and
+                                    heavy-duty fittings.</p>
                             </div>
                         </div>
                         <div class="discipline-row">
                             <span class="discipline-num">02</span>
                             <div>
                                 <h4>Electrical Systems</h4>
-                                <p>Transformers, switchgear, explosion-proof enclosures, cables, glands, and cable trays.</p>
+                                <p>Transformers, switchgear, explosion-proof enclosures, cables, glands, and cable
+                                    trays.</p>
                             </div>
                         </div>
                         <div class="discipline-row">
                             <span class="discipline-num">03</span>
                             <div>
                                 <h4>Instrumentation, Analytical &amp; Safety</h4>
-                                <p>Transmitters, flow meters, gas &amp; liquid analyzers, flame detectors, and hydrocarbon detection.</p>
+                                <p>Transmitters, flow meters, gas &amp; liquid analyzers, flame detectors, and
+                                    hydrocarbon detection.</p>
                             </div>
                         </div>
                     </div>
 
                     <div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px;">
-                        <a href="about.html" class="btn btn-primary">About Effitech <i class="fas fa-arrow-right"></i></a>
+                        <a href="about.html" class="btn btn-primary">About Effitech <i
+                                class="fas fa-arrow-right"></i></a>
                         <a href="contact.html" class="btn btn-outline-dark">Talk to an Engineer</a>
                     </div>
                 </div>
 
                 <div class="framed-visual reveal reveal-delay-1">
                     <div class="framed-image">
-                        <img src="images/about-ops.jpg" alt="Engineer inspecting stainless steel process valves and instrumentation">
+                        <img src="images/about-ops.jpg"
+                            alt="Engineer inspecting stainless steel process valves and instrumentation">
                         <div class="visual-caption">
                             <div>
                                 <div class="visual-caption-title">Turnkey Engineering Supply</div>
@@ -434,7 +727,8 @@
                 <div class="section-header center reveal">
                     <span class="eyebrow eyebrow-dark">Specialised Systems</span>
                     <h2 class="section-title">Built for <span class="text-gradient">Critical Power</span></h2>
-                    <p class="section-lead">Flagship energy management and power solutions engineered for high-reliability industrial and commercial sites.</p>
+                    <p class="section-lead">Flagship energy management and power solutions engineered for
+                        high-reliability industrial and commercial sites.</p>
                 </div>
 
                 <div class="featured-grid">
@@ -451,7 +745,8 @@
                                 <h3>NiCore BMS</h3>
                                 <p>Advanced Battery Management System for optimizing performance and safety.</p>
                             </div>
-                            <a href="contact.html" class="btn btn-brass btn-sm" style="align-self: flex-start;">Request Datasheet <i class="fas fa-arrow-right"></i></a>
+                            <a href="contact.html" class="btn btn-brass btn-sm" style="align-self: flex-start;">Request
+                                Datasheet <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </article>
 
@@ -469,7 +764,8 @@
                                 <h3>Omni Power</h3>
                                 <p>Versatile power solutions for critical industrial and commercial applications.</p>
                             </div>
-                            <a href="contact.html" class="btn btn-primary btn-sm" style="align-self: flex-start;">Request Datasheet <i class="fas fa-arrow-right"></i></a>
+                            <a href="contact.html" class="btn btn-primary btn-sm"
+                                style="align-self: flex-start;">Request Datasheet <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </article>
                 </div>
@@ -502,11 +798,14 @@
                     <div>
                         <span class="eyebrow eyebrow-emerald">Start a Conversation</span>
                         <h2>Ready to Engineer Your Next Solution?</h2>
-                        <p>Speak directly with our Dubai team for technical specifications, product sourcing, or turnkey project support.</p>
+                        <p>Speak directly with our Dubai team for technical specifications, product sourcing, or turnkey
+                            project support.</p>
                     </div>
                     <div class="cta-actions">
-                        <a href="contact.html" class="btn btn-brass">Contact Our Team <i class="fas fa-arrow-right"></i></a>
-                        <a href="tel:0097148259906" class="btn btn-ghost"><i class="fas fa-phone-alt"></i> 0097148259906</a>
+                        <a href="contact.html" class="btn btn-brass">Contact Our Team <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="tel:0097148259906" class="btn btn-ghost"><i class="fas fa-phone-alt"></i>
+                            0097148259906</a>
                     </div>
                 </div>
             </div>
@@ -524,7 +823,8 @@
                             <span class="brand-sub">Trading L.L.C · Dubai, UAE</span>
                         </span>
                     </a>
-                    <p>Efficient technology and sustainable engineering solutions for Oil &amp; Gas, Petrochemical, Power, and Water industries across the Middle East.</p>
+                    <p>Efficient technology and sustainable engineering solutions for Oil &amp; Gas, Petrochemical,
+                        Power, and Water industries across the Middle East.</p>
                 </div>
 
                 <div class="footer-col">
@@ -574,4 +874,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
